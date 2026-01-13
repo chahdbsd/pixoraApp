@@ -6,6 +6,8 @@ import com.pixora.usecase.service.CreerAlbumUseCase;
 import com.pixora.usecase.service.ListerAlbumsUseCase;
 import com.pixora.usecase.service.RecupererAlbumParIdUseCase;
 import com.pixora.usecase.service.SupprimerAlbumUseCase;
+import com.pixora.usecase.service.ModifierAlbumUseCase;
+import com.pixora.usecase.service.PatchAlbumUseCase;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +20,8 @@ public class AlbumController {
     private final ListerAlbumsUseCase listerAlbumsUseCase;
     private final RecupererAlbumParIdUseCase recupererAlbumParIdUseCase;
     private final SupprimerAlbumUseCase supprimerAlbumUseCase;
+    private final ModifierAlbumUseCase modifier;
+    private final PatchAlbumUseCase patcher;
     private final AlbumUseCaseMapper mapper;
 
     public AlbumController(
@@ -25,12 +29,16 @@ public class AlbumController {
             ListerAlbumsUseCase listerAlbumsUseCase,
             RecupererAlbumParIdUseCase recupererAlbumParIdUseCase,
             SupprimerAlbumUseCase supprimerAlbumUseCase,
+            ModifierAlbumUseCase modifier,
+            PatchAlbumUseCase patcher,
             AlbumUseCaseMapper mapper
     ) {
         this.creerAlbumUseCase = creerAlbumUseCase;
         this.listerAlbumsUseCase = listerAlbumsUseCase;
         this.recupererAlbumParIdUseCase = recupererAlbumParIdUseCase;
         this.supprimerAlbumUseCase = supprimerAlbumUseCase;
+        this.modifier = modifier;
+        this.patcher = patcher;
         this.mapper = mapper;
     }
 
@@ -62,5 +70,27 @@ public class AlbumController {
     @DeleteMapping("/{id}")
     public void delete(@PathVariable Long id) {
         supprimerAlbumUseCase.execute(id);
+    }
+
+    @PutMapping("/{id}")
+    public AlbumDTO put(
+            @PathVariable Long id,
+            @RequestParam Long ownerUserId,
+            @RequestParam String titre
+    ) {
+        return mapper.toDTO(
+                modifier.execute(id, ownerUserId, titre)
+        );
+    }
+
+    @PatchMapping("/{id}")
+    public AlbumDTO patch(
+            @PathVariable Long id,
+            @RequestParam(required = false) Long ownerUserId,
+            @RequestParam(required = false) String titre
+    ) {
+        return mapper.toDTO(
+                patcher.execute(id, ownerUserId, titre)
+        );
     }
 }

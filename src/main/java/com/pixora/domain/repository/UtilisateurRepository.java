@@ -12,4 +12,6 @@ public interface UtilisateurRepository {
     Optional<Utilisateur> findById(Long id);
 
     List<Utilisateur> findAll();
+    void deleteById(Long id);
+
 }

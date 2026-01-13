@@ -37,4 +37,10 @@ public class JpaUtilisateurRepository implements UtilisateurRepository {
                 .map(mapper::toDomain)
                 .toList();
     }
+
+    @Override
+    public void deleteById(Long id) {
+        springRepo.deleteById(id);
+    }
+
 }

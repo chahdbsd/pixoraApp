@@ -24,4 +24,5 @@ public class Album {
     public void setOwnerUserId(Long ownerUserId) { this.ownerUserId = ownerUserId; }
     public void setTitre(String titre) { this.titre = titre; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+
 }

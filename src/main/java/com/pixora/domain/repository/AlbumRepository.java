@@ -10,4 +10,5 @@ public interface AlbumRepository {
     Optional<Album> findById(Long id);
     List<Album> findByOwnerUserId(Long ownerUserId);
     void delete(Long id);
+
 }
