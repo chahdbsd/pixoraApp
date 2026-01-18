@@ -2,12 +2,18 @@ package com.pixora.domain.entities;
 
 import java.time.Instant;
 
+// Entité qui représente un album dans le métier
 public class Album {
+
     private Long id;
+
     private Long ownerUserId;
+
     private String titre;
+
     private Instant createdAt;
 
+    // Constructeur
     public Album(Long id, Long ownerUserId, String titre, Instant createdAt) {
         this.id = id;
         this.ownerUserId = ownerUserId;

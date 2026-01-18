@@ -2,13 +2,21 @@ package com.pixora.domain.entities;
 
 import java.time.Instant;
 
+// Entité de domaine qui représente une photo dans l'application
 public class Photo {
+
+    // Identifiant de la photo dans le domaine
     private Long id;
+
     private Long albumId;
+
     private Long uploaderUserId;
+
     private String url;
+
     private Instant uploadedAt;
 
+    // Constructeur pour créer une photo avec toutes ses informations
     public Photo(Long id, Long albumId, Long uploaderUserId, String url, Instant uploadedAt) {
         this.id = id;
         this.albumId = albumId;

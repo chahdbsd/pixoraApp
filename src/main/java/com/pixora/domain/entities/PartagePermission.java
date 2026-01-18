@@ -2,11 +2,17 @@ package com.pixora.domain.entities;
 
 import java.time.Instant;
 
+// Entité de domaine qui représente une permission de partage sur un album
 public class PartagePermission {
+
     private Long id;
+
     private Long albumId;
+
     private Long grantedToUserId;
-    private String permission; // "READ" | "WRITE"
+
+    private String permission;
+
     private Instant createdAt;
 
     public PartagePermission(Long id, Long albumId, Long grantedToUserId, String permission, Instant createdAt) {

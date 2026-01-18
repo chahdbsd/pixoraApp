@@ -7,6 +7,12 @@ import com.pixora.usecase.service.ListerFavorisUseCase;
 import com.pixora.usecase.service.RetirerFavoriUseCase;
 import com.pixora.usecase.service.ModifierFavoriUseCase;
 import com.pixora.usecase.service.PatchFavoriUseCase;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,32 +44,81 @@ public class FavoriController {
         this.mapper = mapper;
     }
 
+    @Operation(
+            summary = "Ajouter un favori",
+            description = "Ajoute une photo aux favoris d’un utilisateur."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Favori créé",
+                    content = @Content(schema = @Schema(implementation = FavoriDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Paramètres invalides"),
+            @ApiResponse(responseCode = "404", description = "Utilisateur ou photo introuvable"),
+            @ApiResponse(responseCode = "409", description = "La photo est déjà dans les favoris de l’utilisateur")
+    })
     @PostMapping
-    public FavoriDTO add(@RequestParam Long userId,
-                         @RequestParam Long photoId) {
+    public FavoriDTO add(
+            @Parameter(description = "Identifiant de l'utilisateur", required = true)
+            @RequestParam Long userId,
+            @Parameter(description = "Identifiant de la photo", required = true)
+            @RequestParam Long photoId) {
         return mapper.toDTO(
                 ajouter.execute(userId, photoId)
         );
     }
 
+    @Operation(
+            summary = "Lister les favoris d’un utilisateur",
+            description = "Retourne la liste des photos marquées en favori par un utilisateur."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Liste des favoris renvoyée",
+                    content = @Content(schema = @Schema(implementation = FavoriDTO.class))),
+            @ApiResponse(responseCode = "404", description = "Utilisateur introuvable")
+    })
     @GetMapping
-    public List<FavoriDTO> list(@RequestParam Long userId) {
+    public List<FavoriDTO> list(
+            @Parameter(description = "Identifiant de l'utilisateur", required = true)
+            @RequestParam Long userId) {
         return lister.execute(userId)
                 .stream()
                 .map(mapper::toDTO)
                 .toList();
     }
 
+    @Operation(
+            summary = "Retirer un favori",
+            description = "Retire une photo des favoris d’un utilisateur."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Favori supprimé"),
+            @ApiResponse(responseCode = "404", description = "Favori introuvable")
+    })
     @DeleteMapping
-    public void remove(@RequestParam Long userId,
-                       @RequestParam Long photoId) {
+    public void remove(
+            @Parameter(description = "Identifiant de l'utilisateur", required = true)
+            @RequestParam Long userId,
+            @Parameter(description = "Identifiant de la photo", required = true)
+            @RequestParam Long photoId) {
         retirer.execute(userId, photoId);
     }
 
+    @Operation(
+            summary = "Remplacer un favori",
+            description = "Remplace complètement un favori (utilisateur et photo associés)."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Favori mis à jour",
+                    content = @Content(schema = @Schema(implementation = FavoriDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Paramètres invalides"),
+            @ApiResponse(responseCode = "404", description = "Favori introuvable")
+    })
     @PutMapping("/{id}")
     public FavoriDTO put(
+            @Parameter(description = "Identifiant du favori", required = true)
             @PathVariable Long id,
+            @Parameter(description = "Identifiant de l'utilisateur", required = true)
             @RequestParam Long userId,
+            @Parameter(description = "Identifiant de la photo", required = true)
             @RequestParam Long photoId
     ) {
         return mapper.toDTO(
@@ -71,10 +126,23 @@ public class FavoriController {
         );
     }
 
+    @Operation(
+            summary = "Modifier partiellement un favori",
+            description = "Met à jour partiellement un favori (utilisateur et/ou photo)."
+    )
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Favori mis à jour",
+                    content = @Content(schema = @Schema(implementation = FavoriDTO.class))),
+            @ApiResponse(responseCode = "400", description = "Paramètres invalides"),
+            @ApiResponse(responseCode = "404", description = "Favori introuvable")
+    })
     @PatchMapping("/{id}")
     public FavoriDTO patch(
+            @Parameter(description = "Identifiant du favori", required = true)
             @PathVariable Long id,
+            @Parameter(description = "Nouvel identifiant d'utilisateur", required = false)
             @RequestParam(required = false) Long userId,
+            @Parameter(description = "Nouvel identifiant de photo", required = false)
             @RequestParam(required = false) Long photoId
     ) {
         return mapper.toDTO(

@@ -2,12 +2,18 @@ package com.pixora.domain.entities;
 
 import java.time.Instant;
 
+// Entité de domaine qui représente un favori
 public class Favori {
+
+    // Identifiant du favori
     private Long id;
+
     private Long userId;
     private Long photoId;
+
     private Instant createdAt;
 
+    // Constructeur pour créer un favori avec toutes ses infos
     public Favori(Long id, Long userId, Long photoId, Instant createdAt) {
         this.id = id;
         this.userId = userId;
